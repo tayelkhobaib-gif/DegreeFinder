@@ -1,4 +1,4 @@
-import streamlit as st
+      import streamlit as st
 
 st.set_page_config(
     page_title="DegreeFinder",
@@ -74,12 +74,164 @@ degree_fields = {
 }
 
 # =====================================================
+# DEGREE COMPARISON KNOWLEDGE BASE
+# =====================================================
+degree_comparison_data = {
+    "Computer Science": {
+        "field": "Computing and Technology",
+        "duration": "4 Years",
+        "math_level": 85,
+        "coding_lab_level": 90,
+        "theory_vs_applied": "Balanced (Algorithms, Theory + Systems)",
+        "core_subjects": ["Data Structures & Algorithms", "Operating Systems", "Databases", "Computer Networks", "Discrete Math"],
+        "career_roles": ["Software Engineer", "Systems Architect", "Full-Stack Developer", "Tech Lead"],
+        "best_for": "Students who want broad computing fundamentals and maximum career flexibility across tech."
+    },
+    "Data Science": {
+        "field": "Computing and Technology",
+        "duration": "4 Years",
+        "math_level": 95,
+        "coding_lab_level": 80,
+        "theory_vs_applied": "Math & Statistics Heavy + Applied Analytics",
+        "core_subjects": ["Probability & Statistics", "Linear Algebra", "Machine Learning", "Data Mining", "Big Data Analytics"],
+        "career_roles": ["Data Scientist", "Data Analyst", "ML Engineer", "Business Intelligence Lead"],
+        "best_for": "Students who enjoy statistics, finding patterns in data, and predictive modeling."
+    },
+    "Artificial Intelligence": {
+        "field": "Computing and Technology",
+        "duration": "4 Years",
+        "math_level": 95,
+        "coding_lab_level": 85,
+        "theory_vs_applied": "Research & Math Intensive + Neural Models",
+        "core_subjects": ["Neural Networks & Deep Learning", "Computer Vision", "Natural Language Processing", "Linear Algebra & Calculus", "Reinforcement Learning"],
+        "career_roles": ["AI Engineer", "Computer Vision Specialist", "NLP Researcher", "Autonomous Systems Developer"],
+        "best_for": "Students fascinated by smart systems, automation, and advanced mathematical modeling."
+    },
+    "Software Engineering": {
+        "field": "Computing and Technology",
+        "duration": "4 Years",
+        "math_level": 70,
+        "coding_lab_level": 95,
+        "theory_vs_applied": "Highly Applied (Product Lifecycle & Architecture)",
+        "core_subjects": ["Software Design & Architecture", "Quality Assurance & Testing", "DevOps & Cloud", "Project Management", "Web/Mobile Engineering"],
+        "career_roles": ["Application Developer", "DevOps Engineer", "Product Manager", "QA Automation Lead"],
+        "best_for": "Students who prefer building real-world apps, team workflows, and software products over abstract theory."
+    },
+    "Cyber Security": {
+        "field": "Computing and Technology",
+        "duration": "4 Years",
+        "math_level": 75,
+        "coding_lab_level": 85,
+        "theory_vs_applied": "Applied Security, Networking & Cryptography",
+        "core_subjects": ["Network Security", "Cryptography", "Ethical Hacking & Penetration Testing", "Digital Forensics", "Operating System Security"],
+        "career_roles": ["Security Analyst", "Penetration Tester", "Security Architect", "SOC Engineer"],
+        "best_for": "Students who enjoy defense systems, networking, ethical hacking, and risk protection."
+    },
+    "Electrical Engineering": {
+        "field": "Engineering",
+        "duration": "4 Years",
+        "math_level": 95,
+        "coding_lab_level": 75,
+        "theory_vs_applied": "Physics & Math Intensive + Hardware Labs",
+        "core_subjects": ["Circuit Analysis", "Signals & Systems", "Electromagnetics", "Power Systems", "Embedded Microcontrollers"],
+        "career_roles": ["Electrical Design Engineer", "Power Systems Engineer", "Embedded Systems Developer", "Telecom Engineer"],
+        "best_for": "Students strong in Physics and Calculus who want to work with electronics, power, or hardware."
+    },
+    "Mechanical Engineering": {
+        "field": "Engineering",
+        "duration": "4 Years",
+        "math_level": 90,
+        "coding_lab_level": 70,
+        "theory_vs_applied": "Physics, Thermodynamics & CAD Design",
+        "core_subjects": ["Thermodynamics", "Fluid Mechanics", "Solid Mechanics", "CAD/CAM Manufacturing", "Control Systems"],
+        "career_roles": ["Mechanical Engineer", "Automotive/Aerospace Designer", "HVAC & Energy Engineer", "Manufacturing Lead"],
+        "best_for": "Students who love physical machines, mechanics, energy systems, and industrial design."
+    },
+    "Biomedical Engineering": {
+        "field": "Engineering",
+        "duration": "4 Years",
+        "math_level": 85,
+        "coding_lab_level": 80,
+        "theory_vs_applied": "Interdisciplinary (Engineering + Human Biology)",
+        "core_subjects": ["Biomechanics", "Medical Imaging", "Biomaterials", "Bioinstrumentation", "Human Physiology"],
+        "career_roles": ["Clinical Engineer", "Medical Device Designer", "Biotech R&D Specialist", "Rehab Tech Engineer"],
+        "best_for": "Students bridging engineering and medicine without pursuing a clinical MBBS."
+    },
+    "Medicine (MBBS/MD)": {
+        "field": "Medical and Health Sciences",
+        "duration": "5 Years + House Job",
+        "math_level": 35,
+        "coding_lab_level": 90,
+        "theory_vs_applied": "Clinical Practice & Life Sciences Intensive",
+        "core_subjects": ["Human Anatomy", "Physiology", "Pathology", "Pharmacology", "Clinical Medicine & Surgery"],
+        "career_roles": ["Physician / Doctor", "Surgeon", "Medical Specialist", "Clinical Researcher"],
+        "best_for": "Students deeply committed to patient care, biology, and long-term clinical training."
+    },
+    "Pharmacy": {
+        "field": "Medical and Health Sciences",
+        "duration": "5 Years (Pharm-D)",
+        "math_level": 55,
+        "coding_lab_level": 85,
+        "theory_vs_applied": "Chemistry & Clinical Drug Therapy",
+        "core_subjects": ["Pharmacology", "Pharmaceutics", "Medicinal Chemistry", "Clinical Pharmacy", "Pharmacognosy"],
+        "career_roles": ["Clinical Pharmacist", "Pharmaceutical R&D Scientist", "Regulatory Affairs Specialist", "Quality Control Manager"],
+        "best_for": "Students strong in Chemistry and Biology interested in medicines and healthcare systems."
+    },
+    "Business Administration": {
+        "field": "Business and Management",
+        "duration": "4 Years (BBA)",
+        "math_level": 60,
+        "coding_lab_level": 40,
+        "theory_vs_applied": "Case Studies, Leadership & Strategy",
+        "core_subjects": ["Organizational Behavior", "Marketing Management", "Financial Accounting", "Operations Management", "Business Strategy"],
+        "career_roles": ["Management Consultant", "Brand Manager", "Operations Lead", "Entrepreneur"],
+        "best_for": "Students who excel in leadership, communication, and commercial strategy."
+    },
+    "Accounting and Finance": {
+        "field": "Business and Management",
+        "duration": "4 Years",
+        "math_level": 80,
+        "coding_lab_level": 50,
+        "theory_vs_applied": "Quantitative Finance, Auditing & Markets",
+        "core_subjects": ["Corporate Finance", "Financial Reporting", "Auditing & Taxation", "Investment Analysis", "Econometrics"],
+        "career_roles": ["Financial Analyst", "Chartered Accountant / Auditor", "Investment Banker", "Risk Manager"],
+        "best_for": "Students who enjoy numbers, financial markets, corporate valuation, and structured rules."
+    },
+    "Economics": {
+        "field": "Social Sciences",
+        "duration": "4 Years",
+        "math_level": 85,
+        "coding_lab_level": 55,
+        "theory_vs_applied": "Policy Theory + Quantitative Econometrics",
+        "core_subjects": ["Microeconomics", "Macroeconomics", "Econometrics", "Development Economics", "Public Policy"],
+        "career_roles": ["Economic Analyst", "Policy Researcher", "Financial Consultant", "Development Specialist"],
+        "best_for": "Students curious about how markets, governments, and global trade work using data."
+    },
+    "Psychology": {
+        "field": "Social Sciences",
+        "duration": "4 Years",
+        "math_level": 50,
+        "coding_lab_level": 60,
+        "theory_vs_applied": "Behavioral Science, Research & Counseling",
+        "core_subjects": ["Cognitive Psychology", "Abnormal Psychology", "Developmental Psychology", "Research Methods & Stats", "Social Psychology"],
+        "career_roles": ["Clinical Psychologist", "Organizational/HR Specialist", "Counselor", "UX Researcher"],
+        "best_for": "Students fascinated by human behavior, mental health, and behavioral research."
+    }
+}
+
+# =====================================================
 # SIDEBAR NAVIGATION
 # =====================================================
 st.sidebar.title("🎓 DegreeFinder")
 st.sidebar.caption("Academic & University Discovery Platform")
 
-pages = ["Home", "Degree Recommendations", "University Explorer", "Merit Calculator"]
+pages = [
+    "Home",
+    "Degree Recommendations",
+    "Degree vs. Degree",
+    "University Explorer",
+    "Merit Calculator"
+]
 page = st.sidebar.radio(
     "Navigate",
     pages,
@@ -446,16 +598,17 @@ if page == "Home":
     st.subheader("Discover the Right Degree & University for Your Future")
 
     st.write(
-        "DegreeFinder helps students match their academic background, strengths, and career goals "
-        "with suitable degree programmes and real-world university data across Pakistan and top global destinations."
+        "DegreeFinder helps students match their academic background, compare confusing degree options "
+        "side by side, explore real-world university data, and simulate exact entry test targets."
     )
 
-    m1, m2, m3 = st.columns(3)
+    m1, m2, m3, m4 = st.columns(4)
     total_unis = sum(len(u) for u in universities.values())
     total_degrees = sum(len(d) for d in degree_fields.values())
     m1.metric("Countries Covered", len(universities))
     m2.metric("Universities Listed", total_unis)
     m3.metric("Degree Programmes", total_degrees)
+    m4.metric("Interactive Tools", "4 Modules")
 
     st.divider()
 
@@ -759,13 +912,90 @@ elif page == "Degree Recommendations":
         )
 
 # =====================================================
-# PAGE 3: UNIVERSITY EXPLORER
+# PAGE 3: DEGREE VS. DEGREE COMPARATOR
+# =====================================================
+elif page == "Degree vs. Degree":
+    st.title("⚔️ Degree vs. Degree Comparator")
+    st.write("Torn between two degrees? Compare their math load, coding/lab intensity, core courses, and career paths side by side.")
+
+    available_degrees = list(degree_comparison_data.keys())
+
+    sel_col1, sel_col2 = st.columns(2)
+    with sel_col1:
+        deg_a = st.selectbox("Select First Degree", available_degrees, index=0)
+    with sel_col2:
+        deg_b = st.selectbox("Select Second Degree", available_degrees, index=1)
+
+    if deg_a == deg_b:
+        st.warning("Select two different degrees above to compare them side by side.")
+    else:
+        info_a = degree_comparison_data[deg_a]
+        info_b = degree_comparison_data[deg_b]
+
+        st.divider()
+        col_a, col_b = st.columns(2, border=True)
+
+        with col_a:
+            st.header(f"📘 {deg_a}")
+            st.caption(f"{info_a['field']} • {info_a['duration']}")
+            st.write(f"**Focus Style:** {info_a['theory_vs_applied']}")
+
+            st.write(f"**Math Intensity:** {info_a['math_level']}%")
+            st.progress(info_a["math_level"] / 100)
+
+            st.write(f"**Coding / Lab Workload:** {info_a['coding_lab_level']}%")
+            st.progress(info_a["coding_lab_level"] / 100)
+
+            st.markdown("#### 📚 Core Subjects")
+            for subj in info_a["core_subjects"]:
+                st.write(f"• {subj}")
+
+            st.markdown("#### 💼 Common Career Roles")
+            for role in info_a["career_roles"]:
+                st.write(f"• {role}")
+
+            st.info(f"**Best For:** {info_a['best_for']}")
+
+            if st.button(f"🌍 Find Universities for {deg_a}", key="cmp_btn_a", use_container_width=True):
+                st.session_state.selected_field = info_a["field"]
+                st.session_state.selected_degree = deg_a
+                st.session_state.nav_page = "University Explorer"
+                st.rerun()
+
+        with col_b:
+            st.header(f"📙 {deg_b}")
+            st.caption(f"{info_b['field']} • {info_b['duration']}")
+            st.write(f"**Focus Style:** {info_b['theory_vs_applied']}")
+
+            st.write(f"**Math Intensity:** {info_b['math_level']}%")
+            st.progress(info_b["math_level"] / 100)
+
+            st.write(f"**Coding / Lab Workload:** {info_b['coding_lab_level']}%")
+            st.progress(info_b["coding_lab_level"] / 100)
+
+            st.markdown("#### 📚 Core Subjects")
+            for subj in info_b["core_subjects"]:
+                st.write(f"• {subj}")
+
+            st.markdown("#### 💼 Common Career Roles")
+            for role in info_b["career_roles"]:
+                st.write(f"• {role}")
+
+            st.info(f"**Best For:** {info_b['best_for']}")
+
+            if st.button(f"🌍 Find Universities for {deg_b}", key="cmp_btn_b", use_container_width=True):
+                st.session_state.selected_field = info_b["field"]
+                st.session_state.selected_degree = deg_b
+                st.session_state.nav_page = "University Explorer"
+                st.rerun()
+
+# =====================================================
+# PAGE 4: UNIVERSITY EXPLORER
 # =====================================================
 elif page == "University Explorer":
     st.title("🌍 University Explorer")
     st.write("Filter universities by country, budget, institution type, and compare them side by side.")
 
-    # Ensure session_state defaults remain valid
     field_keys = list(degree_fields.keys())
     default_field_idx = field_keys.index(st.session_state.selected_field) if st.session_state.selected_field in field_keys else 0
 
@@ -783,7 +1013,6 @@ elif page == "University Explorer":
         degree = st.selectbox("Degree Programme", deg_list, index=default_deg_idx)
         st.session_state.selected_degree = degree
 
-    # Search & Budget Filters
     s1, s2, s3 = st.columns([2, 1, 1])
     with s1:
         search_query = st.text_input("🔍 Search by university name or city", placeholder="e.g., Lahore, Munich, MIT...")
@@ -845,11 +1074,17 @@ elif page == "University Explorer":
                 show_university_details(name, info, country, degree, level)
 
 # =====================================================
-# PAGE 4: MERIT / AGGREGATE CALCULATOR
+# PAGE 5: MERIT CALCULATOR & TARGET SIMULATOR
 # =====================================================
 else:
-    st.title("🧮 Admission Merit & Aggregate Calculator")
-    st.write("Calculate your admission aggregate using standard Pakistani university formulas or custom weightages.")
+    st.title("🧮 Merit Calculator & What-If Target Simulator")
+    st.write("Calculate your current admission aggregate or simulate the exact Entry Test score needed to hit your dream closing merit.")
+
+    calc_mode = st.radio(
+        "Choose Calculator Mode",
+        ["📊 Standard Aggregate Calculator", "🎯 What-If Entry Test Target Simulator"],
+        horizontal=True
+    )
 
     formula_presets = {
         "NUST (NET 75% | FSc/A-Levels 15% | Matric/O-Levels 10%)": (0.10, 0.15, 0.75, 200),
@@ -886,44 +1121,80 @@ else:
         f_obt = st.number_input("Obtained Marks", min_value=0.0, max_value=1200.0, value=960.0, key="f_obt")
         f_tot = st.number_input("Total Marks", min_value=1.0, max_value=1200.0, value=1100.0, key="f_tot")
 
-    with col_t:
-        st.markdown("#### 3. Entry Test")
-        t_obt = st.number_input("Test Score Obtained", min_value=0.0, max_value=1600.0, value=float(int(default_test_max * 0.75)), key="t_obt")
-        t_tot = st.number_input("Test Total Marks", min_value=1.0, max_value=1600.0, value=float(default_test_max), key="t_tot")
-
     if round(w_matric + w_fsc + w_test, 2) != 1.0:
         st.error(f"Weightages currently sum to {round((w_matric + w_fsc + w_test) * 100)}%. Please adjust them to total 100%.")
-    elif m_obt > m_tot or f_obt > f_tot or t_obt > t_tot:
+    elif m_obt > m_tot or f_obt > f_tot:
         st.error("Obtained marks cannot exceed total marks.")
     else:
         matric_pct = (m_obt / m_tot) * 100
         fsc_pct = (f_obt / f_tot) * 100
-        test_pct = (t_obt / t_tot) * 100
 
-        aggregate = (matric_pct * w_matric) + (fsc_pct * w_fsc) + (test_pct * w_test)
+        # MODE 1: STANDARD AGGREGATE CALCULATOR
+        if calc_mode == "📊 Standard Aggregate Calculator":
+            with col_t:
+                st.markdown("#### 3. Entry Test")
+                t_obt = st.number_input("Test Score Obtained", min_value=0.0, max_value=1600.0, value=float(int(default_test_max * 0.75)), key="t_obt")
+                t_tot = st.number_input("Test Total Marks", min_value=1.0, max_value=1600.0, value=float(default_test_max), key="t_tot")
 
-        st.divider()
-        r1, r2, r3, r4 = st.columns(4)
-        r1.metric("Matric / O-Levels", f"{matric_pct:.2f}%")
-        r2.metric("FSc / A-Levels", f"{fsc_pct:.2f}%")
-        r3.metric("Entry Test", f"{test_pct:.2f}%")
-        r4.metric("Final Aggregate", f"{aggregate:.2f}%")
+            if t_obt > t_tot:
+                st.error("Test score obtained cannot exceed total test marks.")
+            else:
+                test_pct = (t_obt / t_tot) * 100
+                aggregate = (matric_pct * w_matric) + (fsc_pct * w_fsc) + (test_pct * w_test)
 
-        st.progress(min(aggregate / 100, 1.0))
+                st.divider()
+                r1, r2, r3, r4 = st.columns(4)
+                r1.metric("Matric / O-Levels", f"{matric_pct:.2f}%")
+                r2.metric("FSc / A-Levels", f"{fsc_pct:.2f}%")
+                r3.metric("Entry Test", f"{test_pct:.2f}%")
+                r4.metric("Final Aggregate", f"{aggregate:.2f}%")
 
-        if aggregate >= 80:
-            st.success("🌟 **Highly Competitive Aggregate (80%+):** Strong chance for top-tier computing, engineering, and medical seats.")
-        elif aggregate >= 70:
-            st.info("✅ **Solid Aggregate (70%–79.9%):** Competitive for most engineering, business, and computing programmes.")
-        elif aggregate >= 60:
-            st.warning("⚠️ **Moderate Aggregate (60%–69.9%):** Eligible for general admissions; consider applying across multiple campuses or programmes.")
+                st.progress(min(aggregate / 100, 1.0))
+
+                if aggregate >= 80:
+                    st.success("🌟 **Highly Competitive Aggregate (80%+):** Strong chance for top-tier computing, engineering, and medical seats.")
+                elif aggregate >= 70:
+                    st.info("✅ **Solid Aggregate (70%–79.9%):** Competitive for most engineering, business, and computing programmes.")
+                elif aggregate >= 60:
+                    st.warning("⚠️ **Moderate Aggregate (60%–69.9%):** Eligible for general admissions; consider applying across multiple campuses or programmes.")
+                else:
+                    st.error("📌 **Below 60%:** Check minimum eligibility thresholds (many engineering/computing programmes require at least 60% in FSc/ICS).")
+
+        # MODE 2: WHAT-IF ENTRY TEST TARGET SIMULATOR
         else:
-            st.error("📌 **Below 60%:** Check minimum eligibility thresholds (many engineering/computing programmes require at least 60% in FSc/ICS).")
- 
-         
-    
-         
+            with col_t:
+                st.markdown("#### 3. Target Goal")
+                target_agg = st.number_input("Target Closing Aggregate (%)", min_value=40.0, max_value=99.0, value=79.5, step=0.5)
+                sim_test_max = st.number_input("Entry Test Total Marks", min_value=1.0, max_value=1600.0, value=float(default_test_max), key="sim_t_tot")
+
+            st.divider()
+            academic_contribution = (matric_pct * w_matric) + (fsc_pct * w_fsc)
+
+            if w_test == 0:
+                st.warning("Entry test weightage is set to 0%.")
+            else:
+                required_test_pct = (target_agg - academic_contribution) / w_test
+                required_test_marks = (required_test_pct / 100) * sim_test_max
+
+                m1, m2, m3 = st.columns(3)
+                m1.metric("Academic Contribution", f"{academic_contribution:.2f}%", help="Points already secured from Matric + FSc")
+                m2.metric("Required Test %", f"{max(0.0, required_test_pct):.2f}%")
+                m3.metric("Required Test Score", f"{max(0.0, required_test_marks):.1f} / {int(sim_test_max)}")
+
+                if required_test_pct > 100:
+                    st.error(
+                        f"🚫 **Mathematically Unreachable:** Even scoring {int(sim_test_max)}/{int(sim_test_max)} (100%) on the entry test "
+                        f"gives a maximum possible aggregate of **{academic_contribution + (w_test * 100):.2f}%**. "
+                        "Try lowering the target aggregate or selecting a university with higher Entry Test weightage (like NUST's 75%)."
+                    )
+                elif required_test_pct <= 0:
+                    st.success("🎉 **Target Already Secured!** Your Matric and FSc marks alone exceed your target aggregate.")
+                else:
+                    st.progress(min(required_test_pct / 100, 1.0))
+                    if required_test_pct >= 85:
+                        st.warning(f"🔥 **High Target:** You need at least **{required_test_marks:.0f} out of {int(sim_test_max)}** ({required_test_pct:.1f}%). Focus heavily on past papers and time management.")
+                    elif required_test_pct >= 65:
+                        st.info(f"🎯 **Achievable Goal:** Aim for **{required_test_marks:.0f}+ out of {int(sim_test_max)}** ({required_test_pct:.1f}%) to hit your {target_agg}% target.")
+                    else:
+                        st.success(f"✅ **Comfortable Target:** Scoring **{required_test_marks:.0f} out of {int(sim_test_max)}** ({required_test_pct:.1f}%) is enough to reach {target_agg}%.")
    
-    
-              
-            
