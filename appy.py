@@ -12,25 +12,14 @@ st.set_page_config(
 if "shortlist" not in st.session_state:
     st.session_state.shortlist = []
 
-# =====================================================
-# SIDEBAR
-# =====================================================
-st.sidebar.title("🎓 DegreeFinder")
-st.sidebar.caption("Academic & University Discovery Platform")
+if "nav_page" not in st.session_state:
+    st.session_state.nav_page = "Home"
 
-page = st.sidebar.radio(
-    "Navigate",
-    ["Home", "Degree Recommendations", "University Explorer"]
-)
+if "selected_field" not in st.session_state:
+    st.session_state.selected_field = "Computing and Technology"
 
-if st.session_state.shortlist:
-    st.sidebar.markdown("---")
-    st.sidebar.subheader(f"⭐ Shortlisted ({len(st.session_state.shortlist)})")
-    for item in st.session_state.shortlist:
-        st.sidebar.write(f"• {item}")
-    if st.sidebar.button("Clear Shortlist", use_container_width=True):
-        st.session_state.shortlist = []
-        st.rerun()
+if "selected_degree" not in st.session_state:
+    st.session_state.selected_degree = "Computer Science"
 
 # =====================================================
 # DEGREE FIELDS
@@ -83,6 +72,29 @@ degree_fields = {
         "Forestry", "Landscape Architecture"
     ]
 }
+
+# =====================================================
+# SIDEBAR NAVIGATION
+# =====================================================
+st.sidebar.title("🎓 DegreeFinder")
+st.sidebar.caption("Academic & University Discovery Platform")
+
+pages = ["Home", "Degree Recommendations", "University Explorer", "Merit Calculator"]
+page = st.sidebar.radio(
+    "Navigate",
+    pages,
+    index=pages.index(st.session_state.nav_page)
+)
+st.session_state.nav_page = page
+
+if st.session_state.shortlist:
+    st.sidebar.markdown("---")
+    st.sidebar.subheader(f"⭐ Shortlisted ({len(st.session_state.shortlist)})")
+    for item in st.session_state.shortlist:
+        st.sidebar.write(f"• {item}")
+    if st.sidebar.button("Clear Shortlist", use_container_width=True):
+        st.session_state.shortlist = []
+        st.rerun()
 
 # =====================================================
 # ENRICHED UNIVERSITY DATABASE (REAL DATA)
@@ -459,89 +471,9 @@ if page == "Home":
             st.write(f"• **{field}** ({len(degs)} degrees)")
 
 # =====================================================
-# PAGE 2: UNIVERSITY EXPLORER
+# PAGE 2: DEGREE RECOMMENDATIONS
 # =====================================================
-elif page == "University Explorer":
-    st.title("🌍 University Explorer")
-    st.write("Filter universities by country, budget, institution type, and compare them side by side.")
-
-    # Top Selection Filters
-    f1, f2, f3, f4 = st.columns(4)
-    with f1:
-        country = st.selectbox("Select Country", list(universities.keys()))
-    with f2:
-        level = st.selectbox("Study Level", ["Bachelor's", "Master's"])
-    with f3:
-        field = st.selectbox("Academic Field", list(degree_fields.keys()))
-    with f4:
-        degree = st.selectbox("Degree Programme", degree_fields[field])
-
-    # Search & Budget Filters
-    s1, s2, s3 = st.columns([2, 1, 1])
-    with s1:
-        search_query = st.text_input("🔍 Search by university name or city", placeholder="e.g., Lahore, Munich, MIT...")
-    with s2:
-        inst_type = st.selectbox("Institution Type", ["All", "Public", "Private"])
-    with s3:
-        max_budget = st.number_input("Max Annual Tuition (USD)", min_value=0, max_value=100000, value=70000, step=1000)
-
-    st.divider()
-
-    university_list = universities[country]
-
-    # Apply filters
-    filtered_unis = {}
-    for name, info in university_list.items():
-        matches_search = (
-            search_query.lower() in name.lower() or
-            search_query.lower() in info["city"].lower()
-        )
-        matches_type = (inst_type == "All") or (info["type"] == inst_type)
-        matches_budget = info["tuition_usd"] <= max_budget
-
-        if matches_search and matches_type and matches_budget:
-            filtered_unis[name] = info
-
-    st.subheader(f"Universities in {country} ({len(filtered_unis)} found)")
-    st.caption(f"Exploring **{level} in {degree}** • Verify exact programme availability on each university's official site.")
-
-    if not filtered_unis:
-        st.warning("No universities match your current search or budget filters. Try increasing the max tuition or clearing the search bar.")
-    else:
-        selected_universities = st.multiselect(
-            "⚖️ Select up to 3 universities to compare side by side",
-            list(filtered_unis.keys()),
-            max_selections=3
-        )
-
-        if selected_universities:
-            st.markdown("### ⚖️ Side-by-Side Comparison")
-            comparison_data = []
-            for name in selected_universities:
-                info = filtered_unis[name]
-                comparison_data.append({
-                    "University": name,
-                    "City": info["city"],
-                    "Type": info["type"],
-                    "QS Rank": info["qs_rank"],
-                    "Est. Tuition": info["tuition_display"],
-                    "Admission Requirements": info["admission"],
-                    "Scholarships": info["scholarships"]
-                })
-
-            st.dataframe(comparison_data, use_container_width=True, hide_index=True)
-            st.divider()
-
-        st.markdown("### 🏛️ University Profiles")
-        for index, (name, info) in enumerate(filtered_unis.items(), start=1):
-            badge = "⭐ " if name in st.session_state.shortlist else ""
-            with st.expander(f"{index}. {badge}{name} — {info['city']} (QS: {info['qs_rank']})"):
-                show_university_details(name, info, country, degree, level)
-
-# =====================================================
-# PAGE 3: DEGREE RECOMMENDATIONS
-# =====================================================
-else:
+elif page == "Degree Recommendations":
     st.title("🎯 Degree Recommendation System")
     st.write("Tell us about your academic background and interests to find your best-fit degrees.")
 
@@ -796,30 +728,202 @@ else:
                 percentage = round((score / max_score) * 100)
                 results.append((degree_name, percentage, details["field"], list(dict.fromkeys(matched_reasons))))
 
-            ranked = sorted(results, key=lambda item: item[1], reverse=True)
+            st.session_state.rec_results = sorted(results, key=lambda item: item[1], reverse=True)
+            st.session_state.rec_name = name.strip()
 
+    if "rec_results" in st.session_state:
+        st.divider()
+        greeting = f"for {st.session_state.rec_name}" if st.session_state.rec_name else ""
+        st.header(f"🏆 Top Degree Recommendations {greeting}")
+
+        for index, (degree_name, pct, field_name, reasons) in enumerate(st.session_state.rec_results[:5], start=1):
+            with st.container(border=True):
+                top_col1, top_col2 = st.columns([3, 1])
+                top_col1.subheader(f"{index}. {degree_name}")
+                top_col2.metric("Match Score", f"{pct}%")
+
+                st.progress(min(pct / 100, 1.0))
+                st.write(f"**Academic Field:** {field_name}")
+                if reasons:
+                    st.write("**Matched on:** " + ", ".join(reasons))
+
+                if st.button(f"🌍 Explore Universities for {degree_name}", key=f"explore_{degree_name}"):
+                    st.session_state.selected_field = field_name
+                    st.session_state.selected_degree = degree_name
+                    st.session_state.nav_page = "University Explorer"
+                    st.rerun()
+
+        st.caption(
+            "Disclaimer: Match percentages reflect alignment with your stated interests and academic track. "
+            "Always verify specific entry test and subject prerequisites with your target university."
+        )
+
+# =====================================================
+# PAGE 3: UNIVERSITY EXPLORER
+# =====================================================
+elif page == "University Explorer":
+    st.title("🌍 University Explorer")
+    st.write("Filter universities by country, budget, institution type, and compare them side by side.")
+
+    # Ensure session_state defaults remain valid
+    field_keys = list(degree_fields.keys())
+    default_field_idx = field_keys.index(st.session_state.selected_field) if st.session_state.selected_field in field_keys else 0
+
+    f1, f2, f3, f4 = st.columns(4)
+    with f1:
+        country = st.selectbox("Select Country", list(universities.keys()))
+    with f2:
+        level = st.selectbox("Study Level", ["Bachelor's", "Master's"])
+    with f3:
+        field = st.selectbox("Academic Field", field_keys, index=default_field_idx)
+        st.session_state.selected_field = field
+    with f4:
+        deg_list = degree_fields[field]
+        default_deg_idx = deg_list.index(st.session_state.selected_degree) if st.session_state.selected_degree in deg_list else 0
+        degree = st.selectbox("Degree Programme", deg_list, index=default_deg_idx)
+        st.session_state.selected_degree = degree
+
+    # Search & Budget Filters
+    s1, s2, s3 = st.columns([2, 1, 1])
+    with s1:
+        search_query = st.text_input("🔍 Search by university name or city", placeholder="e.g., Lahore, Munich, MIT...")
+    with s2:
+        inst_type = st.selectbox("Institution Type", ["All", "Public", "Private"])
+    with s3:
+        max_budget = st.number_input("Max Annual Tuition (USD)", min_value=0, max_value=100000, value=70000, step=1000)
+
+    st.divider()
+
+    university_list = universities[country]
+
+    filtered_unis = {}
+    for name, info in university_list.items():
+        matches_search = (
+            search_query.lower() in name.lower() or
+            search_query.lower() in info["city"].lower()
+        )
+        matches_type = (inst_type == "All") or (info["type"] == inst_type)
+        matches_budget = info["tuition_usd"] <= max_budget
+
+        if matches_search and matches_type and matches_budget:
+            filtered_unis[name] = info
+
+    st.subheader(f"Universities in {country} ({len(filtered_unis)} found)")
+    st.caption(f"Exploring **{level} in {degree}** • Verify exact programme availability on each university's official site.")
+
+    if not filtered_unis:
+        st.warning("No universities match your current search or budget filters. Try increasing the max tuition or clearing the search bar.")
+    else:
+        selected_universities = st.multiselect(
+            "⚖️ Select up to 3 universities to compare side by side",
+            list(filtered_unis.keys()),
+            max_selections=3
+        )
+
+        if selected_universities:
+            st.markdown("### ⚖️ Side-by-Side Comparison")
+            comparison_data = []
+            for name in selected_universities:
+                info = filtered_unis[name]
+                comparison_data.append({
+                    "University": name,
+                    "City": info["city"],
+                    "Type": info["type"],
+                    "QS Rank": info["qs_rank"],
+                    "Est. Tuition": info["tuition_display"],
+                    "Admission Requirements": info["admission"],
+                    "Scholarships": info["scholarships"]
+                })
+
+            st.dataframe(comparison_data, use_container_width=True, hide_index=True)
             st.divider()
-            greeting = f"for {name.strip()}" if name.strip() else ""
-            st.header(f"🏆 Top Degree Recommendations {greeting}")
 
-            for index, (degree_name, pct, field_name, reasons) in enumerate(ranked[:5], start=1):
-                with st.container(border=True):
-                    top_col1, top_col2 = st.columns([3, 1])
-                    top_col1.subheader(f"{index}. {degree_name}")
-                    top_col2.metric("Match Score", f"{pct}%")
+        st.markdown("### 🏛️ University Profiles")
+        for index, (name, info) in enumerate(filtered_unis.items(), start=1):
+            badge = "⭐ " if name in st.session_state.shortlist else ""
+            with st.expander(f"{index}. {badge}{name} — {info['city']} (QS: {info['qs_rank']})"):
+                show_university_details(name, info, country, degree, level)
 
-                    st.progress(min(pct / 100, 1.0))
-                    st.write(f"**Academic Field:** {field_name}")
-                    if reasons:
-                        st.write("**Matched on:** " + ", ".join(reasons))
+# =====================================================
+# PAGE 4: MERIT / AGGREGATE CALCULATOR
+# =====================================================
+else:
+    st.title("🧮 Admission Merit & Aggregate Calculator")
+    st.write("Calculate your admission aggregate using standard Pakistani university formulas or custom weightages.")
 
-            st.caption(
-                "Disclaimer: Match percentages reflect alignment with your stated interests and academic track. "
-                "Always verify specific entry test and subject prerequisites with your target university."
-            )
+    formula_presets = {
+        "NUST (NET 75% | FSc/A-Levels 15% | Matric/O-Levels 10%)": (0.10, 0.15, 0.75, 200),
+        "UET Lahore (ECAT 33% | FSc Part-I 50% | Matric 17%)": (0.17, 0.50, 0.33, 400),
+        "FAST-NUCES (NU Test 50% | FSc/ICS 40% | Matric 10%)": (0.10, 0.40, 0.50, 100),
+        "COMSATS (NTS NAT 50% | FSc/ICS 40% | Matric 10%)": (0.10, 0.40, 0.50, 100),
+        "Medical / MDCAT (MDCAT 50% | FSc 40% | Matric 10%)": (0.10, 0.40, 0.50, 200),
+        "Custom Weightage": None
+    }
 
+    selected_preset = st.selectbox("Select University / Formula Preset", list(formula_presets.keys()))
+
+    if formula_presets[selected_preset] is not None:
+        w_matric, w_fsc, w_test, default_test_max = formula_presets[selected_preset]
+    else:
+        st.markdown("#### Custom Weightages (Must total 100%)")
+        wc1, wc2, wc3 = st.columns(3)
+        w_matric = wc1.number_input("Matric / O-Levels %", 0, 100, 10) / 100
+        w_fsc = wc2.number_input("FSc / ICS / A-Levels %", 0, 100, 40) / 100
+        w_test = wc3.number_input("Entry Test %", 0, 100, 50) / 100
+        default_test_max = 100
+
+    st.divider()
+
+    col_m, col_f, col_t = st.columns(3)
+
+    with col_m:
+        st.markdown("#### 1. Matric / O-Levels")
+        m_obt = st.number_input("Obtained Marks", min_value=0.0, max_value=1200.0, value=980.0, key="m_obt")
+        m_tot = st.number_input("Total Marks", min_value=1.0, max_value=1200.0, value=1100.0, key="m_tot")
+
+    with col_f:
+        st.markdown("#### 2. FSc / ICS / A-Levels")
+        f_obt = st.number_input("Obtained Marks", min_value=0.0, max_value=1200.0, value=960.0, key="f_obt")
+        f_tot = st.number_input("Total Marks", min_value=1.0, max_value=1200.0, value=1100.0, key="f_tot")
+
+    with col_t:
+        st.markdown("#### 3. Entry Test")
+        t_obt = st.number_input("Test Score Obtained", min_value=0.0, max_value=1600.0, value=float(int(default_test_max * 0.75)), key="t_obt")
+        t_tot = st.number_input("Test Total Marks", min_value=1.0, max_value=1600.0, value=float(default_test_max), key="t_tot")
+
+    if round(w_matric + w_fsc + w_test, 2) != 1.0:
+        st.error(f"Weightages currently sum to {round((w_matric + w_fsc + w_test) * 100)}%. Please adjust them to total 100%.")
+    elif m_obt > m_tot or f_obt > f_tot or t_obt > t_tot:
+        st.error("Obtained marks cannot exceed total marks.")
+    else:
+        matric_pct = (m_obt / m_tot) * 100
+        fsc_pct = (f_obt / f_tot) * 100
+        test_pct = (t_obt / t_tot) * 100
+
+        aggregate = (matric_pct * w_matric) + (fsc_pct * w_fsc) + (test_pct * w_test)
+
+        st.divider()
+        r1, r2, r3, r4 = st.columns(4)
+        r1.metric("Matric / O-Levels", f"{matric_pct:.2f}%")
+        r2.metric("FSc / A-Levels", f"{fsc_pct:.2f}%")
+        r3.metric("Entry Test", f"{test_pct:.2f}%")
+        r4.metric("Final Aggregate", f"{aggregate:.2f}%")
+
+        st.progress(min(aggregate / 100, 1.0))
+
+        if aggregate >= 80:
+            st.success("🌟 **Highly Competitive Aggregate (80%+):** Strong chance for top-tier computing, engineering, and medical seats.")
+        elif aggregate >= 70:
+            st.info("✅ **Solid Aggregate (70%–79.9%):** Competitive for most engineering, business, and computing programmes.")
+        elif aggregate >= 60:
+            st.warning("⚠️ **Moderate Aggregate (60%–69.9%):** Eligible for general admissions; consider applying across multiple campuses or programmes.")
+        else:
+            st.error("📌 **Below 60%:** Check minimum eligibility thresholds (many engineering/computing programmes require at least 60% in FSc/ICS).")
  
+         
+    
+         
    
-  
-
-        
+    
+              
+            
