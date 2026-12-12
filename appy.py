@@ -1,4 +1,4 @@
-          
+
 import streamlit as st
 
 st.set_page_config(
@@ -7,64 +7,349 @@ st.set_page_config(
     layout="wide"
 )
 
-# ---------------- SIDEBAR NAVIGATION ----------------
+# =====================================================
+# SIDEBAR NAVIGATION
+# =====================================================
 
 st.sidebar.title("🎓 DegreeFinder")
 
 page = st.sidebar.radio(
     "Navigate",
-    ["Home", "Degree Recommendations", "University Explorer"]
+    [
+        "Home",
+        "Degree Recommendations",
+        "University Explorer"
+    ]
 )
 
-# ---------------- HOME PAGE ----------------
+# =====================================================
+# HOME PAGE
+# =====================================================
 
 if page == "Home":
 
     st.title("🎓 Welcome to DegreeFinder")
-    st.subheader("Explore degrees and plan your educational journey")
+
+    st.subheader("Discover the Degree That Matches Your Future")
 
     st.write(
-        "DegreeFinder helps students explore suitable university degrees "
-        "based on their academic background, strengths, interests and career preferences."
+        "DegreeFinder helps students explore suitable university "
+        "degrees based on their academic background, strengths, "
+        "interests and career preferences."
     )
 
     st.info(
-        "Use the navigation menu on the left to open Degree Recommendations "
-        "or explore universities. More features will be added step by step."
+        "Use the navigation menu to find degree recommendations "
+        "or explore universities around the world."
     )
 
-# ---------------- UNIVERSITY EXPLORER ----------------
+    st.header("What You Can Explore")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.subheader("🎯 Degree Recommendations")
+        st.write(
+            "Discover degrees that match your academic background "
+            "and personal interests."
+        )
+
+    with col2:
+        st.subheader("🌍 University Explorer")
+        st.write(
+            "Explore universities, their programmes and official websites."
+        )
+
+# =====================================================
+# UNIVERSITY EXPLORER
+# =====================================================
 
 elif page == "University Explorer":
 
     st.title("🌍 University Explorer")
 
     st.write(
-        "This section will help you explore universities in Pakistan and around "
-        "the world, compare programmes, and review admission information."
+        "Explore universities and discover programmes "
+        "around the world."
     )
 
-    st.info(
-        "University information and filters will be added in the next development step."
+    # ---------------- UNIVERSITY DATABASE ----------------
+
+    universities = [
+
+        {
+            "name": "University of Engineering and Technology (UET)",
+            "country": "Pakistan",
+            "city": "Lahore",
+            "programs": [
+                {
+                    "name": "BS Data Science",
+                    "level": "Bachelor's",
+                    "field": "Data Science"
+                },
+                {
+                    "name": "BS Computer Science",
+                    "level": "Bachelor's",
+                    "field": "Computer Science"
+                },
+                {
+                    "name": "BS Artificial Intelligence",
+                    "level": "Bachelor's",
+                    "field": "Artificial Intelligence"
+                },
+                {
+                    "name": "BS Software Engineering",
+                    "level": "Bachelor's",
+                    "field": "Software Engineering"
+                }
+            ],
+            "website": "https://www.uet.edu.pk/",
+            "description": "A public engineering university in Lahore."
+        },
+
+        {
+            "name": "FAST National University (FAST-NUCES)",
+            "country": "Pakistan",
+            "city": "Multiple cities",
+            "programs": [
+                {
+                    "name": "BS Data Science",
+                    "level": "Bachelor's",
+                    "field": "Data Science"
+                },
+                {
+                    "name": "BS Computer Science",
+                    "level": "Bachelor's",
+                    "field": "Computer Science"
+                },
+                {
+                    "name": "BS Artificial Intelligence",
+                    "level": "Bachelor's",
+                    "field": "Artificial Intelligence"
+                },
+                {
+                    "name": "MS Data Science",
+                    "level": "Master's",
+                    "field": "Data Science"
+                },
+                {
+                    "name": "MS Computer Science",
+                    "level": "Master's",
+                    "field": "Computer Science"
+                }
+            ],
+            "website": "https://www.nu.edu.pk/",
+            "description": "A university offering computing, engineering and business programmes."
+        },
+
+        {
+            "name": "COMSATS University Islamabad",
+            "country": "Pakistan",
+            "city": "Islamabad and other campuses",
+            "programs": [
+                {
+                    "name": "BS Computer Science",
+                    "level": "Bachelor's",
+                    "field": "Computer Science"
+                },
+                {
+                    "name": "BS Artificial Intelligence",
+                    "level": "Bachelor's",
+                    "field": "Artificial Intelligence"
+                },
+                {
+                    "name": "BS Software Engineering",
+                    "level": "Bachelor's",
+                    "field": "Software Engineering"
+                },
+                {
+                    "name": "MS Computer Science",
+                    "level": "Master's",
+                    "field": "Computer Science"
+                },
+                {
+                    "name": "MS Cyber Security",
+                    "level": "Master's",
+                    "field": "Cyber Security"
+                }
+            ],
+            "website": "https://www.comsats.edu.pk/",
+            "description": "A university with undergraduate and graduate programmes."
+        },
+
+        {
+            "name": "University of the Punjab",
+            "country": "Pakistan",
+            "city": "Lahore",
+            "programs": [
+                {
+                    "name": "BS Data Science",
+                    "level": "Bachelor's",
+                    "field": "Data Science"
+                },
+                {
+                    "name": "BS Computer Science",
+                    "level": "Bachelor's",
+                    "field": "Computer Science"
+                },
+                {
+                    "name": "BS Artificial Intelligence",
+                    "level": "Bachelor's",
+                    "field": "Artificial Intelligence"
+                },
+                {
+                    "name": "MS Data Science",
+                    "level": "Master's",
+                    "field": "Data Science"
+                }
+            ],
+            "website": "https://www.pu.edu.pk/",
+            "description": "A public university located in Lahore."
+        }
+
+    ]
+
+    # ---------------- FILTERS ----------------
+
+    st.header("🔎 Find Universities")
+
+    countries = ["All countries"]
+
+    for university in universities:
+
+        if university["country"] not in countries:
+            countries.append(university["country"])
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+
+        selected_country = st.selectbox(
+            "Select Country",
+            countries
+        )
+
+    with col2:
+
+        selected_level = st.selectbox(
+            "Degree Level",
+            [
+                "All levels",
+                "Bachelor's",
+                "Master's",
+                "Doctoral"
+            ]
+        )
+
+    with col3:
+
+        selected_field = st.selectbox(
+            "Field of Study",
+            [
+                "All fields",
+                "Data Science",
+                "Computer Science",
+                "Artificial Intelligence",
+                "Software Engineering",
+                "Cyber Security"
+            ]
+        )
+
+    search_name = st.text_input(
+        "Search University by Name"
     )
 
-# ---------------- DEGREE RECOMMENDATIONS ----------------
+    st.divider()
+
+    # ---------------- DISPLAY RESULTS ----------------
+
+    results_found = 0
+
+    for university in universities:
+
+        if selected_country != "All countries":
+
+            if university["country"] != selected_country:
+                continue
+
+        if search_name:
+
+            if search_name.lower() not in university["name"].lower():
+                continue
+
+        matching_programs = []
+
+        for program in university["programs"]:
+
+            level_match = (
+                selected_level == "All levels"
+                or program["level"] == selected_level
+            )
+
+            field_match = (
+                selected_field == "All fields"
+                or program["field"] == selected_field
+            )
+
+            if level_match and field_match:
+                matching_programs.append(program)
+
+        if not matching_programs:
+            continue
+
+        results_found += 1
+
+        with st.expander("🎓 " + university["name"]):
+
+            st.write("**Country:**", university["country"])
+
+            st.write("**City / Campus:**", university["city"])
+
+            st.write("**About:**", university["description"])
+
+            st.subheader("Available Programmes")
+
+            for program in matching_programs:
+
+                st.write(
+                    "• " + program["name"]
+                    + " — " + program["level"]
+                )
+
+            st.markdown(
+                f"[Visit Official University Website]({university['website']})"
+            )
+
+    if results_found == 0:
+
+        st.warning(
+            "No universities found. Try changing your filters."
+        )
+
+    st.divider()
+
+    st.caption(
+        "This is an initial university database. Programme availability "
+        "may vary by campus and admission year. Always verify information "
+        "through official university websites."
+    )
+
+# =====================================================
+# DEGREE RECOMMENDATIONS
+# =====================================================
 
 else:
 
     st.title("🎓 DegreeFinder")
+
     st.subheader("Discover the Degree That Matches Your Future")
 
     st.write(
-        "DegreeFinder helps students explore suitable university degrees "
-        "based on their academic background, strengths, interests and career preferences."
+        "Complete the questionnaire to explore degrees "
+        "that match your interests and strengths."
     )
 
-    st.info("Complete the questionnaire to explore your degree matches.")
-
     # ---------------- DEGREE DATABASE ----------------
-
-    # These are example interest matches, not official admission criteria.
 
     degrees = {
 
@@ -74,9 +359,18 @@ else:
             "interests": ["Technology", "Problem Solving", "Programming"],
             "careers": ["Technology", "Research"],
             "strengths": ["Mathematics", "Computer Science"],
-            "learning": ["Problem-solving exercises", "A mixture of everything"],
-            "work": ["Both independently and in a team", "Working independently"],
-            "priorities": ["Job opportunities", "Creativity and innovation"]
+            "learning": [
+                "Problem-solving exercises",
+                "A mixture of everything"
+            ],
+            "work": [
+                "Both independently and in a team",
+                "Working independently"
+            ],
+            "priorities": [
+                "Job opportunities",
+                "Creativity and innovation"
+            ]
         },
 
         "Data Science": {
@@ -85,9 +379,18 @@ else:
             "interests": ["Technology", "Problem Solving", "Data Analysis"],
             "careers": ["Technology", "Research"],
             "strengths": ["Mathematics", "Computer Science"],
-            "learning": ["Problem-solving exercises", "A mixture of everything"],
-            "work": ["Both independently and in a team", "Working independently"],
-            "priorities": ["Job opportunities", "Research opportunities"]
+            "learning": [
+                "Problem-solving exercises",
+                "A mixture of everything"
+            ],
+            "work": [
+                "Both independently and in a team",
+                "Working independently"
+            ],
+            "priorities": [
+                "Job opportunities",
+                "Research opportunities"
+            ]
         },
 
         "Artificial Intelligence": {
@@ -96,9 +399,15 @@ else:
             "interests": ["Technology", "Problem Solving", "Research"],
             "careers": ["Technology", "Research"],
             "strengths": ["Mathematics", "Computer Science", "Physics"],
-            "learning": ["Problem-solving exercises", "A mixture of everything"],
+            "learning": [
+                "Problem-solving exercises",
+                "A mixture of everything"
+            ],
             "work": ["Both independently and in a team"],
-            "priorities": ["Creativity and innovation", "Research opportunities"]
+            "priorities": [
+                "Creativity and innovation",
+                "Research opportunities"
+            ]
         },
 
         "Software Engineering": {
@@ -107,9 +416,15 @@ else:
             "interests": ["Technology", "Programming", "Creativity"],
             "careers": ["Technology"],
             "strengths": ["Mathematics", "Computer Science"],
-            "learning": ["Practical activities and experiments", "Problem-solving exercises"],
+            "learning": [
+                "Practical activities and experiments",
+                "Problem-solving exercises"
+            ],
             "work": ["Both independently and in a team"],
-            "priorities": ["Job opportunities", "Creativity and innovation"]
+            "priorities": [
+                "Job opportunities",
+                "Creativity and innovation"
+            ]
         },
 
         "Electrical Engineering": {
@@ -118,9 +433,15 @@ else:
             "interests": ["Technology", "Problem Solving"],
             "careers": ["Technology", "Research"],
             "strengths": ["Physics", "Mathematics"],
-            "learning": ["Practical activities and experiments", "Problem-solving exercises"],
+            "learning": [
+                "Practical activities and experiments",
+                "Problem-solving exercises"
+            ],
             "work": ["Both independently and in a team"],
-            "priorities": ["Job opportunities", "Creativity and innovation"]
+            "priorities": [
+                "Job opportunities",
+                "Creativity and innovation"
+            ]
         },
 
         "Biotechnology": {
@@ -129,9 +450,15 @@ else:
             "interests": ["Research", "Science"],
             "careers": ["Healthcare", "Research"],
             "strengths": ["Biology", "Chemistry"],
-            "learning": ["Practical activities and experiments", "Reading and theoretical concepts"],
+            "learning": [
+                "Practical activities and experiments",
+                "Reading and theoretical concepts"
+            ],
             "work": ["Both independently and in a team"],
-            "priorities": ["Research opportunities", "Helping society"]
+            "priorities": [
+                "Research opportunities",
+                "Helping society"
+            ]
         },
 
         "Psychology": {
@@ -140,9 +467,18 @@ else:
             "interests": ["Helping People", "Research"],
             "careers": ["Healthcare", "Education"],
             "strengths": ["Biology", "English and communication"],
-            "learning": ["Reading and theoretical concepts", "A mixture of everything"],
-            "work": ["Working in a team", "Both independently and in a team"],
-            "priorities": ["Helping society", "Research opportunities"]
+            "learning": [
+                "Reading and theoretical concepts",
+                "A mixture of everything"
+            ],
+            "work": [
+                "Working in a team",
+                "Both independently and in a team"
+            ],
+            "priorities": [
+                "Helping society",
+                "Research opportunities"
+            ]
         },
 
         "Business Administration": {
@@ -150,10 +486,24 @@ else:
             "subjects": ["Business Studies", "Economics", "Mathematics"],
             "interests": ["Business", "Management", "Creativity"],
             "careers": ["Business", "Entrepreneurship"],
-            "strengths": ["Business Studies", "Mathematics", "English and communication"],
-            "learning": ["Practical activities and experiments", "A mixture of everything"],
-            "work": ["Working in a team", "Both independently and in a team"],
-            "priorities": ["Entrepreneurship", "Financial independence", "Job opportunities"]
+            "strengths": [
+                "Business Studies",
+                "Mathematics",
+                "English and communication"
+            ],
+            "learning": [
+                "Practical activities and experiments",
+                "A mixture of everything"
+            ],
+            "work": [
+                "Working in a team",
+                "Both independently and in a team"
+            ],
+            "priorities": [
+                "Entrepreneurship",
+                "Financial independence",
+                "Job opportunities"
+            ]
         },
 
         "Economics": {
@@ -162,9 +512,18 @@ else:
             "interests": ["Research", "Problem Solving", "Business"],
             "careers": ["Business", "Research"],
             "strengths": ["Mathematics", "Business Studies"],
-            "learning": ["Reading and theoretical concepts", "Problem-solving exercises"],
-            "work": ["Working independently", "Both independently and in a team"],
-            "priorities": ["Research opportunities", "Financial independence"]
+            "learning": [
+                "Reading and theoretical concepts",
+                "Problem-solving exercises"
+            ],
+            "work": [
+                "Working independently",
+                "Both independently and in a team"
+            ],
+            "priorities": [
+                "Research opportunities",
+                "Financial independence"
+            ]
         },
 
         "Doctor of Physical Therapy": {
@@ -173,13 +532,20 @@ else:
             "interests": ["Helping People", "Science"],
             "careers": ["Healthcare"],
             "strengths": ["Biology", "Chemistry"],
-            "learning": ["Practical activities and experiments", "A mixture of everything"],
-            "work": ["Working in a team", "Both independently and in a team"],
-            "priorities": ["Helping society", "Job opportunities"]
+            "learning": [
+                "Practical activities and experiments",
+                "A mixture of everything"
+            ],
+            "work": ["Both independently and in a team"],
+            "priorities": [
+                "Helping society",
+                "Job opportunities"
+            ]
         }
+
     }
 
-    # ---------------- QUESTIONNAIRE ----------------
+    # ---------------- STUDENT QUESTIONNAIRE ----------------
 
     st.header("📝 Student Information")
 
@@ -217,69 +583,116 @@ else:
 
         group = st.selectbox(
             "Select your Intermediate group",
-            ["Pre-Engineering", "Pre-Medical", "ICS", "I.Com", "FA", "Other"]
+            [
+                "Pre-Engineering",
+                "Pre-Medical",
+                "ICS",
+                "I.Com",
+                "FA",
+                "Other"
+            ]
         )
 
         st.subheader("2. Subject Interests")
 
         subjects = st.multiselect(
             "Which subjects do you enjoy?",
-            ["Mathematics", "Physics", "Chemistry", "Biology",
-             "Computer Science", "Statistics", "Business Studies",
-             "Economics", "Psychology"]
+            [
+                "Mathematics",
+                "Physics",
+                "Chemistry",
+                "Biology",
+                "Computer Science",
+                "Statistics",
+                "Business Studies",
+                "Economics",
+                "Psychology"
+            ]
         )
 
         strengths = st.multiselect(
             "Which subjects are you strongest in?",
-            ["Mathematics", "Physics", "Chemistry", "Biology",
-             "Computer Science", "Business Studies",
-             "English and communication"]
+            [
+                "Mathematics",
+                "Physics",
+                "Chemistry",
+                "Biology",
+                "Computer Science",
+                "Business Studies",
+                "English and communication"
+            ]
         )
 
         st.subheader("3. Personal Interests")
 
         interests = st.multiselect(
             "What activities interest you?",
-            ["Technology", "Problem Solving", "Programming",
-             "Data Analysis", "Research", "Science",
-             "Helping People", "Business", "Management", "Creativity"]
+            [
+                "Technology",
+                "Problem Solving",
+                "Programming",
+                "Data Analysis",
+                "Research",
+                "Science",
+                "Helping People",
+                "Business",
+                "Management",
+                "Creativity"
+            ]
         )
 
         st.subheader("4. Learning Style")
 
         learning_style = st.radio(
             "How do you prefer learning?",
-            ["Practical activities and experiments",
-             "Reading and theoretical concepts",
-             "Problem-solving exercises",
-             "A mixture of everything"]
+            [
+                "Practical activities and experiments",
+                "Reading and theoretical concepts",
+                "Problem-solving exercises",
+                "A mixture of everything"
+            ]
         )
 
         st.subheader("5. Work Preferences")
 
         work_style = st.radio(
             "What kind of work do you prefer?",
-            ["Working independently",
-             "Working in a team",
-             "Both independently and in a team"]
+            [
+                "Working independently",
+                "Working in a team",
+                "Both independently and in a team"
+            ]
         )
 
         st.subheader("6. Career Preferences")
 
         careers = st.multiselect(
             "Which career fields interest you?",
-            ["Technology", "Healthcare", "Research",
-             "Business", "Education", "Entrepreneurship"]
+            [
+                "Technology",
+                "Healthcare",
+                "Research",
+                "Business",
+                "Education",
+                "Entrepreneurship"
+            ]
         )
 
         priorities = st.multiselect(
             "What matters most to you in a future career?",
-            ["Job opportunities", "Creativity and innovation",
-             "Helping society", "Research opportunities",
-             "Entrepreneurship", "Financial independence"]
+            [
+                "Job opportunities",
+                "Creativity and innovation",
+                "Helping society",
+                "Research opportunities",
+                "Entrepreneurship",
+                "Financial independence"
+            ]
         )
 
-        submitted = st.form_submit_button("Find My Recommended Degrees")
+        submitted = st.form_submit_button(
+            "Find My Recommended Degrees"
+        )
 
     # ---------------- RECOMMENDATION SYSTEM ----------------
 
@@ -293,26 +706,46 @@ else:
 
             st.error("Please enter valid academic marks.")
 
-        elif not subjects or not strengths or not interests or not careers or not priorities:
+        elif (
+            not subjects
+            or not strengths
+            or not interests
+            or not careers
+            or not priorities
+        ):
 
             st.warning(
-                "Please complete all subject, strength, interest and career sections."
+                "Please complete all subject, strength, interest "
+                "and career sections."
             )
 
         else:
 
-            matric_percentage = (matric_obtained / matric_total) * 100
-            inter_percentage = (inter_obtained / inter_total) * 100
+            matric_percentage = (
+                matric_obtained / matric_total
+            ) * 100
+
+            inter_percentage = (
+                inter_obtained / inter_total
+            ) * 100
 
             st.divider()
+
             st.header("📊 Your Academic Summary")
 
             col1, col2 = st.columns(2)
 
-            col1.metric("Matric Percentage", f"{matric_percentage:.2f}%")
-            col2.metric("Intermediate Percentage", f"{inter_percentage:.2f}%")
+            col1.metric(
+                "Matric Percentage",
+                f"{matric_percentage:.2f}%"
+            )
 
-            # Each category contributes a fixed maximum to the score.
+            col2.metric(
+                "Intermediate Percentage",
+                f"{inter_percentage:.2f}%"
+            )
+
+            # ---------------- WEIGHTS ----------------
 
             weights = {
                 "group": 20,
@@ -327,6 +760,8 @@ else:
 
             scores = {}
             match_reasons = {}
+
+            # ---------------- CALCULATE SCORES ----------------
 
             for degree, details in degrees.items():
 
@@ -414,7 +849,10 @@ else:
                     reasons.append("your future career priorities")
 
                 scores[degree] = round(score)
+
                 match_reasons[degree] = reasons
+
+            # ---------------- RANK DEGREES ----------------
 
             ranked_degrees = sorted(
                 scores.items(),
@@ -430,17 +868,22 @@ else:
 
                 if score > 0 and recommendations < 5:
 
-                    st.subheader(f"{recommendations + 1}. {degree}")
+                    st.subheader(
+                        f"{recommendations + 1}. {degree}"
+                    )
 
                     st.progress(score / 100)
 
-                    st.write(f"**Interest Match Score: {score}/100**")
+                    st.write(
+                        f"**Interest Match Score: {score}/100**"
+                    )
 
                     if match_reasons[degree]:
 
                         st.write(
                             "Recommended because it matches "
-                            + ", ".join(match_reasons[degree]) + "."
+                            + ", ".join(match_reasons[degree])
+                            + "."
                         )
 
                     recommendations += 1
@@ -454,6 +897,21 @@ else:
 
             st.caption(
                 "Disclaimer: These are preliminary interest-based matches, "
-                "not guaranteed admission results or professional career advice. "
-                "Admission eligibility must be checked separately with each university."
+                "not guaranteed admission results. University admission "
+                "eligibility must be checked separately."
             )
+          
+
+    
+           
+        
+      
+       
+
+   
+
+ 
+       
+
+           
+
